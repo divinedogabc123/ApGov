@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete AP Psychology study notes — all 5 units, 35 topics, key terms, and experiments.">
+<meta name="theme-color" content="#080810">
+<title>AP Psychology — Study Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --bg2: #0d0d18;
+  --surface: #111120;
+  --surface2: #181828;
+  --surface3: #1e1e32;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --border3: rgba(255,255,255,0.16);
+  --text: #ece9ff;
+  --muted: #8b88a8;
+  --hint: #4a4868;
+  --gold: #e8c97a;
+  --gold-dim: rgba(232,201,122,0.12);
+  --gold-glow: rgba(232,201,122,0.06);
+  --blue: #7eb8f7;
+  --blue-dim: rgba(126,184,247,0.1);
+  --green: #7dd4a0;
+  --green-dim: rgba(125,212,160,0.1);
+  --amber: #f0a855;
+  --amber-dim: rgba(240,168,85,0.1);
+  --pink: #e889b8;
+  --pink-dim: rgba(232,137,184,0.1);
+  --purple: #b09ef7;
+  --purple-dim: rgba(176,158,247,0.1);
+  --star: #f5c842;
+  --star-off: #2a2840;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --r: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.65; min-height: 100vh; overflow-x: hidden; }
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(8,8,16,0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 54px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 14px; color: #fff; font-style: italic;
+}
+.logo-text { font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: -0.01em; }
+.logo-text span { color: var(--muted); font-weight: 300; }
+
+.header-right { display: flex; align-items: center; gap: 8px; }
+
+.star-count-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--gold-dim); border: 1px solid rgba(232,201,122,0.2);
+  color: var(--gold); font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px; cursor: pointer;
+  font-family: var(--sans); transition: all 0.2s; white-space: nowrap;
+}
+.star-count-btn:hover { background: rgba(232,201,122,0.18); border-color: rgba(232,201,122,0.35); }
+.star-count-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+#star-count { font-variant-numeric: tabular-nums; }
+
+/* ── HERO ── */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+}
+
+.hero-glow {
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 400px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(176,158,247,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--purple); border: 1px solid rgba(176,158,247,0.25);
+  background: rgba(176,158,247,0.06);
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 400; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 1rem;
+}
+.hero h1 em { font-style: italic; color: var(--purple); }
+
+.hero-sub {
+  font-size: 14px; color: var(--muted); max-width: 420px;
+  margin: 0 auto 2.5rem; line-height: 1.7;
+}
+
+.hero-stats {
+  display: inline-flex; gap: 0; border: 1px solid var(--border2);
+  border-radius: 14px; overflow: hidden; background: var(--surface);
+}
+.hero-stat {
+  padding: 14px 24px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.hero-stat:last-child { border-right: none; }
+.stat-n { font-family: var(--serif); font-size: 1.6rem; color: var(--text); display: block; line-height: 1; margin-bottom: 3px; }
+.stat-l { font-size: 10px; color: var(--hint); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ── UNIT NAV ── */
+.unit-nav {
+  position: sticky; top: 54px; z-index: 150;
+  background: rgba(8,8,16,0.94); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: 0 1.5rem;
+}
+.unit-nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  font-family: var(--sans); font-size: 12px; font-weight: 400;
+  color: var(--hint); background: none; border: none;
+  border-bottom: 2px solid transparent;
+  padding: 14px 16px; cursor: pointer; white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s; letter-spacing: 0.01em;
+  position: relative;
+}
+.nav-btn:hover { color: var(--muted); }
+.nav-btn.active { color: var(--text); border-bottom-color: var(--purple); font-weight: 500; }
+.nav-btn[data-unit="review"].active { border-bottom-color: var(--gold); color: var(--gold); }
+.nav-btn[data-unit="review"] { color: var(--hint); }
+.nav-btn[data-unit="review"]:hover { color: var(--gold); }
+
+.nav-sep { width: 1px; background: var(--border2); margin: 10px 4px; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main { max-width: 980px; margin: 0 auto; padding: 2.5rem 2rem 8rem; position: relative; z-index: 1; }
+
+/* ── PANELS ── */
+.unit-panel { display: none; animation: fadeUp 0.2s ease; }
+.unit-panel.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── UNIT HEADER ── */
+.unit-header-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding-bottom: 2rem; margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.unit-badge {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px; font-weight: 600;
+  white-space: nowrap;
+}
+.u1 .unit-badge { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(126,184,247,0.2); }
+.u2 .unit-badge { background: var(--green-dim); color: var(--green); border: 1px solid rgba(125,212,160,0.2); }
+.u3 .unit-badge { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(240,168,85,0.2); }
+.u4 .unit-badge { background: var(--pink-dim); color: var(--pink); border: 1px solid rgba(232,137,184,0.2); }
+.u5 .unit-badge { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(176,158,247,0.2); }
+
+.unit-heading { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; color: var(--text); flex: 1; }
+.unit-pct { font-size: 11px; color: var(--hint); white-space: nowrap; }
+
+/* ── TOPIC GRID ── */
+.topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 2.5rem; }
+
+.topic-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.topic-card:hover { border-color: var(--border2); background: var(--surface2); }
+.topic-card.highlighted {
+  border-color: var(--purple);
+  background: var(--surface2);
+  box-shadow: 0 0 0 2px rgba(176,158,247,0.18);
+}
+.u1 .topic-card.highlighted { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(126,184,247,0.18); }
+.u2 .topic-card.highlighted { border-color: var(--green); box-shadow: 0 0 0 2px rgba(125,212,160,0.18); }
+.u3 .topic-card.highlighted { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(240,168,85,0.18); }
+.u4 .topic-card.highlighted { border-color: var(--pink); box-shadow: 0 0 0 2px rgba(232,137,184,0.18); }
+.u5 .topic-card.highlighted { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(176,158,247,0.18); }
+
+.topic-num { font-size: 10px; color: var(--hint); margin-bottom: 5px; letter-spacing: 0.05em; font-weight: 600; }
+.topic-name { font-size: 12px; color: var(--text); font-weight: 500; margin-bottom: 4px; line-height: 1.4; }
+.topic-periods { font-size: 10px; color: var(--hint); }
+
+/* ── SECTION ── */
+.section { margin-bottom: 2.5rem; }
+
+.section-label {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--hint); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 10px; font-weight: 600;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* Section highlight pulse */
+.section.section-highlighted {
+  outline: 2px solid rgba(176,158,247,0.4);
+  outline-offset: 6px;
+  border-radius: 8px;
+  animation: sectionPulse 1.5s ease forwards;
+}
+@keyframes sectionPulse {
+  0%   { outline-color: rgba(176,158,247,0.55); }
+  60%  { outline-color: rgba(176,158,247,0.3); }
+  100% { outline-color: transparent; }
+}
+
+/* ── DEF LIST ── */
+.def-list { display: flex; flex-direction: column; }
+
+.def {
+  display: grid; grid-template-columns: 195px 1fr;
+  gap: 16px; font-size: 13.5px; line-height: 1.6;
+  padding: 11px 12px; border-radius: 8px;
+  margin-bottom: 2px;
+  transition: background 0.15s;
+  position: relative;
+}
+.def:hover { background: var(--surface2); }
+
+.def .term { color: var(--text); font-weight: 500; padding-right: 8px; }
+.def .meaning { color: var(--muted); }
+
+/* ── STAR BUTTON ── */
+.star-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; padding: 4px;
+  color: var(--star-off); transition: color 0.2s, transform 0.15s;
+  line-height: 1; border-radius: 6px; opacity: 0;
+}
+.def:hover .star-btn { opacity: 1; }
+.star-btn.starred { color: var(--star); opacity: 1; }
+.star-btn:hover { transform: translateY(-50%) scale(1.2); }
+.star-btn svg { width: 14px; height: 14px; display: block; }
+
+/* ── KV LIST ── */
+.kv-list { display: flex; flex-direction: column; }
+
+.kv {
+  display: grid; grid-template-columns: 195px 1fr;
+  gap: 16px; font-size: 13.5px; line-height: 1.6;
+  padding: 9px 12px; border-radius: 8px; margin-bottom: 2px;
+  transition: background 0.15s; position: relative;
+}
+.kv:hover { background: var(--surface2); }
+.kv .k { color: var(--text); font-weight: 500; }
+.kv .v { color: var(--muted); }
+
+/* ── EXP CARD ── */
+.exp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--gold); border-radius: 0 var(--r) var(--r) 0;
+  padding: 14px 16px; margin-bottom: 10px; position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+.exp-card:hover { background: var(--surface2); }
+.exp-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.exp-who { font-size: 11px; color: var(--gold); margin-bottom: 8px; font-weight: 500; letter-spacing: 0.02em; }
+.exp-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* ── VIDEO POPUP (click-based) ── */
+.exp-name-wrap {
+  position: relative;
+  display: inline-block;
+}
+.exp-name-wrap .exp-name {
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+  user-select: none;
+}
+.exp-name-wrap:hover .exp-name { color: var(--gold); }
+
+.video-popup {
+  display: none;
+  position: absolute;
+  left: 0; top: calc(100% + 10px);
+  z-index: 500;
+  width: 300px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+}
+/* Show popup via .open class (JS-controlled) */
+.video-popup.open { display: block; }
+
+.video-popup-header {
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 6px 8px 0;
+  background: var(--surface3);
+}
+.video-popup-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 16px; line-height: 1;
+  padding: 2px 6px; border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.video-popup-close:hover { color: var(--text); background: var(--surface2); }
+
+.video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  text-decoration: none;
+  overflow: hidden;
+}
+.video-thumb-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s;
+}
+.video-thumb-wrap:hover img { transform: scale(1.04); }
+
+.play-btn {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.35);
+  transition: background 0.2s;
+}
+.play-btn:hover { background: rgba(0,0,0,0.2); }
+.play-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
+
+.video-meta {
+  padding: 10px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.video-meta-title { font-size: 11px; color: var(--muted); line-height: 1.4; flex: 1; }
+.video-meta-yt {
+  font-size: 10px; color: var(--hint); white-space: nowrap;
+  margin-left: 8px; display: flex; align-items: center; gap: 4px;
+}
+.video-meta-yt svg { width: 14px; height: 14px; }
+
+/* ── PILL LIST ── */
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-size: 11.5px; padding: 5px 13px; border-radius: 20px;
+  background: var(--surface2); color: var(--muted);
+  border: 1px solid var(--border2); line-height: 1.3;
+}
+
+/* ── DISORDER GRID ── */
+.disorder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+
+.disorder-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 16px;
+  transition: border-color 0.2s, background 0.2s; position: relative;
+}
+.disorder-card:hover { border-color: var(--border2); background: var(--surface2); }
+.disorder-name { font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.disorder-desc { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+/* ── STAGE TABLE ── */
+.stage-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.stage-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.stage-table td:first-child { color: var(--text); font-weight: 500; width: 55%; }
+.stage-table tr:last-child td { border-bottom: none; }
+
+/* ── REVIEW PANEL ── */
+#review-panel { display: none; }
+#review-panel.active { display: block; }
+
+.review-empty {
+  text-align: center; padding: 5rem 2rem;
+  color: var(--hint);
+}
+.review-empty .big-star { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.review-empty h2 { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--muted); margin-bottom: .5rem; }
+.review-empty p { font-size: 13px; color: var(--hint); }
+
+.review-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+}
+.review-title { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; color: var(--text); }
+.review-title span { color: var(--gold); }
+
+.clear-btn {
+  font-family: var(--sans); font-size: 11px; color: var(--hint);
+  background: none; border: 1px solid var(--border2);
+  padding: 5px 12px; border-radius: 20px; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.clear-btn:hover { color: var(--text); border-color: var(--border3); }
+
+.review-group { margin-bottom: 2rem; }
+.review-group-label {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--hint); font-weight: 600; margin-bottom: 8px;
+  padding: 0 12px;
+}
+
+.review-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 16px;
+  margin-bottom: 6px; display: flex; align-items: flex-start;
+  gap: 12px; position: relative; transition: background 0.15s;
+}
+.review-card:hover { background: var(--surface2); }
+.review-card-content { flex: 1; }
+.review-card-term { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.review-card-meaning { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.review-card-source { font-size: 10px; color: var(--hint); margin-top: 5px; letter-spacing: 0.04em; }
+
+.unstar-btn {
+  background: none; border: none; cursor: pointer; padding: 2px;
+  color: var(--star); flex-shrink: 0; margin-top: 2px;
+  transition: transform 0.15s, color 0.2s; border-radius: 6px;
+}
+.unstar-btn:hover { color: var(--muted); transform: scale(0.9); }
+.unstar-btn svg { width: 15px; height: 15px; display: block; }
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem; text-align: center;
+  font-size: 11px; color: var(--hint);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .def, .kv { grid-template-columns: 1fr; gap: 3px; padding-right: 36px; }
+  .star-btn { opacity: 1; }
+  .hero-stats { flex-direction: column; }
+  .hero-stat { border-right: none; border-bottom: 1px solid var(--border); }
+  .hero-stat:last-child { border-bottom: none; }
+  .unit-heading { font-size: 1.3rem; }
+  .site-header { padding: 0 1rem; }
+  .main { padding: 1.5rem 1rem 6rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-mark">ψ</div>
+    <div class="logo-text">AP Psychology <span>/ Study Notes</span></div>
+  </div>
+  <div class="header-right">
+    <button class="star-count-btn" onclick="showReview()" title="View starred terms">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg>
+      <span id="star-count">0</span> starred
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Complete Study Notes</div>
+  <h1>AP <em>Psychology</em><br>everything you need</h1>
+  <p class="hero-sub">All 5 units, 35 topics, and every key term — star what you need to review, then study only those.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="stat-n">5</span><span class="stat-l">Units</span></div>
+    <div class="hero-stat"><span class="stat-n">35</span><span class="stat-l">Topics</span></div>
+    <div class="hero-stat"><span class="stat-n">15–25%</span><span class="stat-l">Each on exam</span></div>
+    <div class="hero-stat"><span class="stat-n">Fall '25</span><span class="stat-l">Effective</span></div>
+  </div>
+</section>
+
+<nav class="unit-nav" id="unit-nav">
+  <button class="nav-btn active" data-unit="u1" onclick="show('u1',this)">Unit 1 — Biology</button>
+  <button class="nav-btn" data-unit="u2" onclick="show('u2',this)">Unit 2 — Cognition</button>
+  <button class="nav-btn" data-unit="u3" onclick="show('u3',this)">Unit 3 — Dev &amp; Learning</button>
+  <button class="nav-btn" data-unit="u4" onclick="show('u4',this)">Unit 4 — Social &amp; Personality</button>
+  <button class="nav-btn" data-unit="u5" onclick="show('u5',this)">Unit 5 — Health</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" data-unit="review" onclick="showReview()">⭐ Review</button>
+</nav>
+
+<main class="main" id="main-content">
+
+<!-- ══════════ UNIT 1 ══════════ -->
+<div class="unit-panel u1 active" id="u1">
+  <div class="unit-header-bar">
+    <span class="unit-badge">Unit 1</span>
+    <h2 class="unit-heading">Biological Bases of Behavior</h2>
+    <span class="unit-pct">15–25% · ~17–23 periods</span>
+  </div>
+  <div class="section">
+    <div class="section-label">Topics at a glance</div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="highlightTopic(this,'sec-1-1')"><div class="topic-num">1.1</div><div class="topic-name">Heredity &amp; Environment</div><div class="topic-periods">2 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-1-2')"><div class="topic-num">1.2</div><div class="topic-name">Nervous System Overview</div><div class="topic-periods">2 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-1-3')"><div class="topic-num">1.3</div><div class="topic-name">Neuron &amp; Neural Firing</div><div class="topic-periods">4 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-1-4')"><div class="topic-num">1.4</div><div class="topic-name">The Brain</div><div class="topic-periods">5 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-1-5')"><div class="topic-num">1.5</div><div class="topic-name">Sleep</div><div class="topic-periods">4 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-1-6')"><div class="topic-num">1.6</div><div class="topic-name">Sensation</div><div class="topic-periods">5 periods</div></div>
+    </div>
+  </div>
+  <div class="section" id="sec-1-1">
+    <div class="section-label">1.1 — Heredity &amp; Environment</div>
+    <div class="def-list">
+      <div class="def" data-term="Nature (heredity)" data-meaning="Genetic/predisposed traits influencing physical, behavioral, and mental characteristics." data-source="Unit 1 · Heredity &amp; Environment"><span class="term">Nature (heredity)</span><span class="meaning">Genetic/predisposed traits influencing physical, behavioral, and mental characteristics.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Nurture (environment)" data-meaning="External factors such as family, education, and culture that shape development." data-source="Unit 1 · Heredity &amp; Environment"><span class="term">Nurture (environment)</span><span class="meaning">External factors such as family, education, and culture that shape development.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Evolutionary perspective" data-meaning="Natural selection affects behavior to increase survival and reproductive success. Eugenics is a harmful misapplication." data-source="Unit 1 · Heredity &amp; Environment"><span class="term">Evolutionary perspective</span><span class="meaning">Natural selection affects behavior to increase survival and reproductive success. Eugenics is a harmful misapplication.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Research methods (heredity)" data-meaning="Twin studies, family studies, and adoption studies disentangle genetic vs. environmental effects on behavior." data-source="Unit 1 · Heredity &amp; Environment"><span class="term">Research methods</span><span class="meaning">Twin studies, family studies, and adoption studies disentangle genetic vs. environmental effects on behavior.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-1-2">
+    <div class="section-label">1.2 — Nervous System</div>
+    <div class="def-list">
+      <div class="def" data-term="CNS" data-meaning="Brain + spinal cord; interacts with all processes in the body." data-source="Unit 1 · Nervous System"><span class="term">CNS</span><span class="meaning">Brain + spinal cord; interacts with all processes in the body.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="PNS" data-meaning="Relays messages between CNS and body. Includes autonomic and somatic nervous systems." data-source="Unit 1 · Nervous System"><span class="term">PNS</span><span class="meaning">Relays messages between CNS and body. Includes autonomic and somatic nervous systems.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Autonomic nervous system" data-meaning="Governs involuntary processes. Sympathetic = fight/flight/freeze. Parasympathetic = rest/digest." data-source="Unit 1 · Nervous System"><span class="term">Autonomic nervous system</span><span class="meaning">Governs involuntary processes. Sympathetic = fight/flight/freeze. Parasympathetic = rest/digest.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Somatic nervous system" data-meaning="Governs voluntary muscle movement and control." data-source="Unit 1 · Nervous System"><span class="term">Somatic nervous system</span><span class="meaning">Governs voluntary muscle movement and control.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-1-3">
+    <div class="section-label">1.3 — Neuron &amp; Neural Firing</div>
+    <div class="def-list">
+      <div class="def" data-term="Neurons vs. Glial cells" data-meaning="Neurons transmit information. Glial cells provide structure, insulation, support, and waste transport." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">Neurons vs. Glial cells</span><span class="meaning">Neurons transmit information. Glial cells provide structure, insulation, support, and waste transport.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Reflex arc" data-meaning="Sensory → interneuron → motor neurons in the spinal cord; bypasses the brain for fast responses to stimuli." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">Reflex arc</span><span class="meaning">Sensory → interneuron → motor neurons in the spinal cord; bypasses the brain for fast responses to stimuli.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="All-or-none principle" data-meaning="A neuron fires completely or not at all once threshold is crossed." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">All-or-none principle</span><span class="meaning">A neuron fires completely or not at all once threshold is crossed.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Action potential" data-meaning="Resting potential → threshold → depolarization → refractory period → reuptake (neurotransmitters reabsorbed)." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">Action potential</span><span class="meaning">Resting potential → threshold → depolarization → refractory period → reuptake (neurotransmitters reabsorbed).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Agonists" data-meaning="Drugs that mimic neurotransmitters and encourage/increase neural firing." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">Agonists</span><span class="meaning">Drugs that mimic neurotransmitters and encourage/increase neural firing.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Antagonists" data-meaning="Drugs that block receptors and discourage/decrease neural firing." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">Antagonists</span><span class="meaning">Drugs that block receptors and discourage/decrease neural firing.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Reuptake inhibitors" data-meaning="Block reabsorption of neurotransmitters back into the presynaptic neuron (e.g., SSRIs block serotonin reuptake)." data-source="Unit 1 · Neuron &amp; Neural Firing"><span class="term">Reuptake inhibitors</span><span class="meaning">Block reabsorption of neurotransmitters back into the presynaptic neuron (e.g., SSRIs block serotonin reuptake).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Neurotransmitters — testable list only</div>
+    <div class="def-list">
+      <div class="def" data-term="Dopamine" data-meaning="Reward, movement, motivation. Excess linked to schizophrenia; deficit linked to Parkinson's." data-source="Unit 1 · Neurotransmitters"><span class="term">Dopamine</span><span class="meaning">Reward, movement, motivation. Excess linked to schizophrenia; deficit linked to Parkinson's.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Serotonin" data-meaning="Mood, sleep, appetite. Low levels linked to depression; targeted by SSRIs." data-source="Unit 1 · Neurotransmitters"><span class="term">Serotonin</span><span class="meaning">Mood, sleep, appetite. Low levels linked to depression; targeted by SSRIs.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Norepinephrine" data-meaning="Alertness, arousal, and the fight-or-flight response." data-source="Unit 1 · Neurotransmitters"><span class="term">Norepinephrine</span><span class="meaning">Alertness, arousal, and the fight-or-flight response.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Glutamate" data-meaning="Major excitatory neurotransmitter; central to learning and memory." data-source="Unit 1 · Neurotransmitters"><span class="term">Glutamate</span><span class="meaning">Major excitatory neurotransmitter; central to learning and memory.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="GABA" data-meaning="Major inhibitory neurotransmitter; calms neural activity. Targeted by alcohol and anti-anxiety drugs." data-source="Unit 1 · Neurotransmitters"><span class="term">GABA</span><span class="meaning">Major inhibitory neurotransmitter; calms neural activity. Targeted by alcohol and anti-anxiety drugs.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Endorphins" data-meaning="Natural pain relief and euphoria; released during exercise, laughter, and excitement." data-source="Unit 1 · Neurotransmitters"><span class="term">Endorphins</span><span class="meaning">Natural pain relief and euphoria; released during exercise, laughter, and excitement.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Substance P" data-meaning="Transmits pain signals to the brain; blocked by opioid drugs." data-source="Unit 1 · Neurotransmitters"><span class="term">Substance P</span><span class="meaning">Transmits pain signals to the brain; blocked by opioid drugs.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Acetylcholine" data-meaning="Muscle movement and memory. Low levels linked to Alzheimer's disease." data-source="Unit 1 · Neurotransmitters"><span class="term">Acetylcholine</span><span class="meaning">Muscle movement and memory. Low levels linked to Alzheimer's disease.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Hormones — testable list only</div>
+    <div class="def-list">
+      <div class="def" data-term="Adrenaline (epinephrine)" data-meaning="Stress and excitement response; increases heart rate and energy output." data-source="Unit 1 · Hormones"><span class="term">Adrenaline (epinephrine)</span><span class="meaning">Stress and excitement response; increases heart rate and energy output.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Leptin" data-meaning="Signals satiety (fullness) to the hypothalamus; decreases hunger." data-source="Unit 1 · Hormones"><span class="term">Leptin</span><span class="meaning">Signals satiety (fullness) to the hypothalamus; decreases hunger.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Ghrelin" data-meaning="Signals hunger; stimulates appetite." data-source="Unit 1 · Hormones"><span class="term">Ghrelin</span><span class="meaning">Signals hunger; stimulates appetite.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Melatonin" data-meaning="Regulates circadian rhythm and the sleep-wake cycle; released in darkness." data-source="Unit 1 · Hormones"><span class="term">Melatonin</span><span class="meaning">Regulates circadian rhythm and the sleep-wake cycle; released in darkness.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Oxytocin" data-meaning="Bonding, trust, and social connection; released during physical contact." data-source="Unit 1 · Hormones"><span class="term">Oxytocin</span><span class="meaning">Bonding, trust, and social connection; released during physical contact.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Psychoactive drug categories</div>
+    <div class="def-list">
+      <div class="def" data-term="Stimulants" data-meaning="Increase neural activity (caffeine, cocaine). Can lead to tolerance and addiction." data-source="Unit 1 · Psychoactive Drugs"><span class="term">Stimulants</span><span class="meaning">Increase neural activity (caffeine, cocaine). Can lead to tolerance and addiction.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Depressants" data-meaning="Decrease neural activity; slow CNS function (alcohol). Target GABA receptors." data-source="Unit 1 · Psychoactive Drugs"><span class="term">Depressants</span><span class="meaning">Decrease neural activity; slow CNS function (alcohol). Target GABA receptors.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Hallucinogens" data-meaning="Distort perception and cognition (marijuana, LSD). Alter sensory experiences." data-source="Unit 1 · Psychoactive Drugs"><span class="term">Hallucinogens</span><span class="meaning">Distort perception and cognition (marijuana, LSD). Alter sensory experiences.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Opioids" data-meaning="Pain relief; act on endorphin receptors (heroin, morphine). Highly addictive." data-source="Unit 1 · Psychoactive Drugs"><span class="term">Opioids</span><span class="meaning">Pain relief; act on endorphin receptors (heroin, morphine). Highly addictive.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-1-4">
+    <div class="section-label">1.4 — The Brain</div>
+    <div class="def-list">
+      <div class="def" data-term="Brain stem / medulla" data-meaning="Controls basic life functions: breathing, heart rate, blood pressure." data-source="Unit 1 · The Brain"><span class="term">Brain stem / medulla</span><span class="meaning">Controls basic life functions: breathing, heart rate, blood pressure.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Cerebellum" data-meaning="Coordination, balance, and procedural/motor learning." data-source="Unit 1 · The Brain"><span class="term">Cerebellum</span><span class="meaning">Coordination, balance, and procedural/motor learning.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Thalamus" data-meaning="Sensory relay station — all senses except smell route through here first." data-source="Unit 1 · The Brain"><span class="term">Thalamus</span><span class="meaning">Sensory relay station — all senses except smell route through here first.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Hypothalamus" data-meaning="Homeostasis (hunger, thirst, temperature, sex drive); regulates the pituitary gland (master gland)." data-source="Unit 1 · The Brain"><span class="term">Hypothalamus</span><span class="meaning">Homeostasis (hunger, thirst, temperature, sex drive); regulates the pituitary gland (master gland).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Hippocampus" data-meaning="Memory formation; converts short-term to long-term memory. Damaged by Alzheimer's." data-source="Unit 1 · The Brain"><span class="term">Hippocampus</span><span class="meaning">Memory formation; converts short-term to long-term memory. Damaged by Alzheimer's.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Amygdala" data-meaning="Emotional processing, especially fear and aggression. Activates fight-or-flight." data-source="Unit 1 · The Brain"><span class="term">Amygdala</span><span class="meaning">Emotional processing, especially fear and aggression. Activates fight-or-flight.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Frontal lobes" data-meaning="Language, higher-order thinking, executive function (prefrontal cortex). Motor cortex at rear controls skeletal movement." data-source="Unit 1 · The Brain"><span class="term">Frontal lobes</span><span class="meaning">Language, higher-order thinking, executive function (prefrontal cortex). Motor cortex at rear controls skeletal movement.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Parietal lobes" data-meaning="Somatosensory cortex (touch) and spatial processing. Located at the back crown." data-source="Unit 1 · The Brain"><span class="term">Parietal lobes</span><span class="meaning">Somatosensory cortex (touch) and spatial processing. Located at the back crown.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Temporal lobes" data-meaning="Auditory and language processing. Located on the sides of the brain." data-source="Unit 1 · The Brain"><span class="term">Temporal lobes</span><span class="meaning">Auditory and language processing. Located on the sides of the brain.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Occipital lobes" data-meaning="Visual processing; located at the rear of the brain." data-source="Unit 1 · The Brain"><span class="term">Occipital lobes</span><span class="meaning">Visual processing; located at the rear of the brain.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Broca's area" data-meaning="Speech production (left hemisphere). Damage → Broca's aphasia: can understand but cannot produce speech." data-source="Unit 1 · The Brain"><span class="term">Broca's area</span><span class="meaning">Speech production (left hemisphere). Damage → Broca's aphasia: can understand but cannot produce speech.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Wernicke's area" data-meaning="Speech comprehension (left hemisphere). Damage → Wernicke's aphasia: fluent but meaningless speech." data-source="Unit 1 · The Brain"><span class="term">Wernicke's area</span><span class="meaning">Speech comprehension (left hemisphere). Damage → Wernicke's aphasia: fluent but meaningless speech.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Corpus callosum" data-meaning="Connects hemispheres and allows communication between them. Severing creates split-brain patients." data-source="Unit 1 · The Brain"><span class="term">Corpus callosum</span><span class="meaning">Connects hemispheres and allows communication between them. Severing creates split-brain patients.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Brain plasticity" data-meaning="Brain's ability to rewire and form new connections to compensate for damage. Greatest in early life." data-source="Unit 1 · The Brain"><span class="term">Brain plasticity</span><span class="meaning">Brain's ability to rewire and form new connections to compensate for damage. Greatest in early life.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Key experiment</div>
+    <div class="exp-card">
+      <div class="exp-name-wrap">
+        <div class="exp-name" onclick="toggleVideo(this)">Split-brain research</div>
+        <div class="video-popup" id="vpop-1">
+          <div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-1')">✕</button></div>
+          <a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=lfGwsAdS9Dc" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/lfGwsAdS9Dc/mqdefault.jpg" alt="Split-brain experiments">
+            <div class="play-btn"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div>
+          </a>
+          <div class="video-meta">
+            <div class="video-meta-title">Split Brain Experiments — Sperry &amp; Gazzaniga</div>
+            <div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-who">Roger Sperry &amp; Michael Gazzaniga — Nobel Prize 1981</div>
+      <div class="exp-desc">Severing the corpus callosum (epilepsy treatment) revealed hemispheric specialization. Images shown to the left visual field (right hemisphere) could be picked up but not named — confirming left hemisphere language dominance and the brain's contralateral organization.</div>
+    </div>
+  </div>
+  <div class="section" id="sec-1-5">
+    <div class="section-label">1.5 — Sleep</div>
+    <div class="def-list">
+      <div class="def" data-term="Circadian rhythm" data-meaning="~24 hour biological clock; melatonin regulates it. Jet lag and shift work disrupt it." data-source="Unit 1 · Sleep"><span class="term">Circadian rhythm</span><span class="meaning">~24 hour biological clock; melatonin regulates it. Jet lag and shift work disrupt it.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="NREM Stages 1–3" data-meaning="Progressively deeper sleep. Hypnagogic sensations on entering Stage 1. Duration decreases across the night." data-source="Unit 1 · Sleep"><span class="term">NREM Stages 1–3</span><span class="meaning">Progressively deeper sleep. Hypnagogic sensations on entering Stage 1. Duration decreases across the night.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="REM sleep" data-meaning="Paradoxical sleep: brain waves resemble waking but body is paralyzed. Dreaming occurs. Frequency increases each cycle. REM rebound follows deprivation." data-source="Unit 1 · Sleep"><span class="term">REM sleep</span><span class="meaning">Paradoxical sleep: brain waves resemble waking but body is paralyzed. Dreaming occurs. Frequency increases each cycle. REM rebound follows deprivation.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Dream theories" data-meaning="Activation-synthesis: random brain signals; cortex constructs a narrative. Consolidation theory: REM organizes and consolidates memories." data-source="Unit 1 · Sleep"><span class="term">Dream theories</span><span class="meaning">Activation-synthesis: random brain signals; cortex constructs a narrative. Consolidation theory: REM organizes and consolidates memories.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Why we sleep" data-meaning="Memory consolidation and restoration of depleted biological resources." data-source="Unit 1 · Sleep"><span class="term">Why we sleep</span><span class="meaning">Memory consolidation and restoration of depleted biological resources.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Sleep disorders — testable only</div>
+    <div class="pill-list">
+      <span class="pill">Insomnia</span><span class="pill">Narcolepsy</span><span class="pill">REM sleep behavior disorder</span><span class="pill">Sleep apnea</span><span class="pill">Somnambulism (sleepwalking)</span>
+    </div>
+  </div>
+  <div class="section" id="sec-1-6">
+    <div class="section-label">1.6 — Sensation</div>
+    <div class="def-list">
+      <div class="def" data-term="Absolute threshold" data-meaning="The minimum stimulus intensity detectable 50% of the time." data-source="Unit 1 · Sensation"><span class="term">Absolute threshold</span><span class="meaning">The minimum stimulus intensity detectable 50% of the time.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Just-noticeable difference (JND)" data-meaning="The minimum detectable change in stimulus intensity." data-source="Unit 1 · Sensation"><span class="term">Just-noticeable difference (JND)</span><span class="meaning">The minimum detectable change in stimulus intensity.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Weber's Law" data-meaning="The change needed to detect a difference is a constant proportion of the original stimulus strength." data-source="Unit 1 · Sensation"><span class="term">Weber's Law</span><span class="meaning">The change needed to detect a difference is a constant proportion of the original stimulus strength.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Sensory adaptation" data-meaning="Diminished sensitivity to a constant, unchanging stimulus over time." data-source="Unit 1 · Sensation"><span class="term">Sensory adaptation</span><span class="meaning">Diminished sensitivity to a constant, unchanging stimulus over time.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Trichromatic theory" data-meaning="Three cone types (blue/green/red) combine to produce all color perception." data-source="Unit 1 · Sensation"><span class="term">Trichromatic theory</span><span class="meaning">Three cone types (blue/green/red) combine to produce all color perception.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Opponent-process theory" data-meaning="Ganglion cells work in opponent pairs (R/G, B/Y, Bk/W); explains afterimages and color vision deficiency." data-source="Unit 1 · Sensation"><span class="term">Opponent-process theory</span><span class="meaning">Ganglion cells work in opponent pairs (R/G, B/Y, Bk/W); explains afterimages and color vision deficiency.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Gate control theory" data-meaning="Pain signals can be blocked or modulated in the spinal cord before reaching the brain." data-source="Unit 1 · Sensation"><span class="term">Gate control theory</span><span class="meaning">Pain signals can be blocked or modulated in the spinal cord before reaching the brain.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Olfaction (smell)" data-meaning="Only sense that bypasses the thalamus; goes directly to the limbic system (emotion + memory connection)." data-source="Unit 1 · Sensation"><span class="term">Olfaction (smell)</span><span class="meaning">Only sense that bypasses the thalamus; goes directly to the limbic system (emotion + memory connection).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Vestibular sense" data-meaning="Balance; detected primarily by semicircular canals in the inner ear." data-source="Unit 1 · Sensation"><span class="term">Vestibular sense</span><span class="meaning">Balance; detected primarily by semicircular canals in the inner ear.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Kinesthesis" data-meaning="Sense of body position and movement without visual feedback." data-source="Unit 1 · Sensation"><span class="term">Kinesthesis</span><span class="meaning">Sense of body position and movement without visual feedback.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ UNIT 2 ══════════ -->
+<div class="unit-panel u2" id="u2">
+  <div class="unit-header-bar">
+    <span class="unit-badge">Unit 2</span>
+    <h2 class="unit-heading">Cognition</h2>
+    <span class="unit-pct">15–25% · ~17–23 periods</span>
+  </div>
+  <div class="section">
+    <div class="section-label">Topics at a glance</div>
+    <div class="topics-grid">
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-1')"><div class="topic-num">2.1</div><div class="topic-name">Perception</div><div class="topic-periods">3 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-2')"><div class="topic-num">2.2</div><div class="topic-name">Thinking &amp; Decision-Making</div><div class="topic-periods">3 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-3')"><div class="topic-num">2.3</div><div class="topic-name">Introduction to Memory</div><div class="topic-periods">2 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-3')"><div class="topic-num">2.4</div><div class="topic-name">Encoding Memories</div><div class="topic-periods">3 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-3')"><div class="topic-num">2.5</div><div class="topic-name">Storing Memories</div><div class="topic-periods">2 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-4')"><div class="topic-num">2.6</div><div class="topic-name">Retrieving Memories</div><div class="topic-periods">4 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-4')"><div class="topic-num">2.7</div><div class="topic-name">Forgetting &amp; Challenges</div><div class="topic-periods">3 periods</div></div>
+      <div class="topic-card" onclick="highlightTopic(this,'sec-2-5')"><div class="topic-num">2.8</div><div class="topic-name">Intelligence &amp; Achievement</div><div class="topic-periods">3 periods</div></div>
+    </div>
+  </div>
+  <div class="section" id="sec-2-1">
+    <div class="section-label">2.1 — Perception</div>
+    <div class="def-list">
+      <div class="def" data-term="Bottom-up processing" data-meaning="Driven by raw sensory data — perception built upward from individual features." data-source="Unit 2 · Perception"><span class="term">Bottom-up processing</span><span class="meaning">Driven by raw sensory data — perception built upward from individual features.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Top-down processing" data-meaning="Driven by prior knowledge, expectations, and context — brain fills in gaps based on past experience." data-source="Unit 2 · Perception"><span class="term">Top-down processing</span><span class="meaning">Driven by prior knowledge, expectations, and context — brain fills in gaps based on past experience.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Schemas" data-meaning="Mental frameworks built from experience that filter and shape how we perceive new information." data-source="Unit 2 · Perception"><span class="term">Schemas</span><span class="meaning">Mental frameworks built from experience that filter and shape how we perceive new information.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Gestalt principles" data-meaning="Closure (fill gaps), figure/ground (object vs. background), proximity (nearness = grouping), similarity." data-source="Unit 2 · Perception"><span class="term">Gestalt principles</span><span class="meaning">Closure (fill gaps), figure/ground (object vs. background), proximity (nearness = grouping), similarity.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Cocktail party effect" data-meaning="Selective attention — you notice your name in a noisy environment even when not focusing on that conversation." data-source="Unit 2 · Perception"><span class="term">Cocktail party effect</span><span class="meaning">Selective attention — you notice your name in a noisy environment even when not focusing on that conversation.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Change blindness" data-meaning="Failure to notice changes to the environment when attention is directed elsewhere." data-source="Unit 2 · Perception"><span class="term">Change blindness</span><span class="meaning">Failure to notice changes to the environment when attention is directed elsewhere.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Binocular depth cues" data-meaning="Retinal disparity (different image in each eye) + convergence (eyes turn inward for close objects)." data-source="Unit 2 · Perception"><span class="term">Binocular depth cues</span><span class="meaning">Retinal disparity (different image in each eye) + convergence (eyes turn inward for close objects).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Monocular depth cues" data-meaning="Relative clarity, relative size, texture gradient, linear perspective, interposition — work with one eye." data-source="Unit 2 · Perception"><span class="term">Monocular depth cues</span><span class="meaning">Relative clarity, relative size, texture gradient, linear perspective, interposition — work with one eye.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-2-2">
+    <div class="section-label">2.2 — Thinking, Problem-Solving &amp; Decision-Making</div>
+    <div class="def-list">
+      <div class="def" data-term="Algorithms" data-meaning="Methodical problem-solving: try all possible solutions. Guaranteed correct but slow." data-source="Unit 2 · Thinking"><span class="term">Algorithms</span><span class="meaning">Methodical problem-solving: try all possible solutions. Guaranteed correct but slow.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Heuristics" data-meaning="Mental shortcuts for quick judgments. Fast but error-prone." data-source="Unit 2 · Thinking"><span class="term">Heuristics</span><span class="meaning">Mental shortcuts for quick judgments. Fast but error-prone.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Representativeness heuristic" data-meaning="Judge probability by how well something matches a prototype or stereotype." data-source="Unit 2 · Thinking"><span class="term">Representativeness heuristic</span><span class="meaning">Judge probability by how well something matches a prototype or stereotype.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Availability heuristic" data-meaning="Judge likelihood by how easily a relevant example comes to mind." data-source="Unit 2 · Thinking"><span class="term">Availability heuristic</span><span class="meaning">Judge likelihood by how easily a relevant example comes to mind.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Mental set" data-meaning="Tendency to use solutions that worked before, even when a new approach would be better." data-source="Unit 2 · Thinking"><span class="term">Mental set</span><span class="meaning">Tendency to use solutions that worked before, even when a new approach would be better.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Framing" data-meaning="How a choice is presented influences the decision made (e.g., '90% survival' vs. '10% mortality')." data-source="Unit 2 · Thinking"><span class="term">Framing</span><span class="meaning">How a choice is presented influences the decision made (e.g., '90% survival' vs. '10% mortality').</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Gambler's fallacy" data-meaning="Believing past random events affect future probabilities — they don't." data-source="Unit 2 · Thinking"><span class="term">Gambler's fallacy</span><span class="meaning">Believing past random events affect future probabilities — they don't.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Sunk-cost fallacy" data-meaning="Continuing an endeavor because of past investment rather than future value." data-source="Unit 2 · Thinking"><span class="term">Sunk-cost fallacy</span><span class="meaning">Continuing an endeavor because of past investment rather than future value.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Functional fixedness" data-meaning="Inability to see new uses for familiar objects; blocks creative problem-solving." data-source="Unit 2 · Thinking"><span class="term">Functional fixedness</span><span class="meaning">Inability to see new uses for familiar objects; blocks creative problem-solving.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-2-3">
+    <div class="section-label">2.3–2.5 — Memory Models, Encoding &amp; Storage</div>
+    <div class="def-list">
+      <div class="def" data-term="Explicit memory" data-meaning="Consciously recalled: episodic (personal events) + semantic (facts and general knowledge)." data-source="Unit 2 · Memory"><span class="term">Explicit memory</span><span class="meaning">Consciously recalled: episodic (personal events) + semantic (facts and general knowledge).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Implicit memory" data-meaning="Not easily verbalized: procedural memory (skills like riding a bike)." data-source="Unit 2 · Memory"><span class="term">Implicit memory</span><span class="meaning">Not easily verbalized: procedural memory (skills like riding a bike).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Long-term potentiation (LTP)" data-meaning="Repeated synaptic firing strengthens neural connections — the biological basis of memory." data-source="Unit 2 · Memory"><span class="term">Long-term potentiation (LTP)</span><span class="meaning">Repeated synaptic firing strengthens neural connections — the biological basis of memory.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Multi-store model" data-meaning="Atkinson-Shiffrin: sensory memory (iconic/echoic) → short-term → long-term memory." data-source="Unit 2 · Memory"><span class="term">Multi-store model</span><span class="meaning">Atkinson-Shiffrin: sensory memory (iconic/echoic) → short-term → long-term memory.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Working memory model" data-meaning="Central executive + phonological loop (verbal) + visuospatial sketchpad (visual) — Baddeley &amp; Hitch." data-source="Unit 2 · Memory"><span class="term">Working memory model</span><span class="meaning">Central executive + phonological loop (verbal) + visuospatial sketchpad (visual) — Baddeley &amp; Hitch.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Levels of processing" data-meaning="Structural (shallowest) → phonemic → semantic (deepest, most memorable) — Craik &amp; Lockhart." data-source="Unit 2 · Memory"><span class="term">Levels of processing</span><span class="meaning">Structural (shallowest) → phonemic → semantic (deepest, most memorable) — Craik &amp; Lockhart.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Spacing effect" data-meaning="Distributed practice over time beats massed practice (cramming) for long-term retention." data-source="Unit 2 · Memory"><span class="term">Spacing effect</span><span class="meaning">Distributed practice over time beats massed practice (cramming) for long-term retention.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Serial position effect" data-meaning="Primacy effect (beginning of list) + recency effect (end of list). Middle items are worst recalled." data-source="Unit 2 · Memory"><span class="term">Serial position effect</span><span class="meaning">Primacy effect (beginning of list) + recency effect (end of list). Middle items are worst recalled.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-2-4">
+    <div class="section-label">2.6–2.7 — Retrieval &amp; Forgetting</div>
+    <div class="def-list">
+      <div class="def" data-term="Context-dependent memory" data-meaning="Better recall in the same physical environment as when information was encoded." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Context-dependent memory</span><span class="meaning">Better recall in the same physical environment as when information was encoded.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Testing effect" data-meaning="Self-testing improves long-term memory more than re-reading alone." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Testing effect</span><span class="meaning">Self-testing improves long-term memory more than re-reading alone.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Forgetting curve" data-meaning="Rapid forgetting immediately after learning, then leveling off over time (Ebbinghaus)." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Forgetting curve</span><span class="meaning">Rapid forgetting immediately after learning, then leveling off over time (Ebbinghaus).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Proactive interference" data-meaning="Old information interferes with learning or recalling new information." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Proactive interference</span><span class="meaning">Old information interferes with learning or recalling new information.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Retroactive interference" data-meaning="New information interferes with recalling old information." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Retroactive interference</span><span class="meaning">New information interferes with recalling old information.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Misinformation effect" data-meaning="Misleading post-event information distorts memory of the original event (Loftus)." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Misinformation effect</span><span class="meaning">Misleading post-event information distorts memory of the original event (Loftus).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Retrograde amnesia" data-meaning="Loss of memories formed before brain damage." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Retrograde amnesia</span><span class="meaning">Loss of memories formed before brain damage.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Anterograde amnesia" data-meaning="Inability to form new long-term memories after brain damage (hippocampus typically involved)." data-source="Unit 2 · Retrieval &amp; Forgetting"><span class="term">Anterograde amnesia</span><span class="meaning">Inability to form new long-term memories after brain damage (hippocampus typically involved).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Key experiment</div>
+    <div class="exp-card">
+      <div class="exp-name-wrap">
+        <div class="exp-name" onclick="toggleVideo(this)">Misinformation effect — car crash studies</div>
+        <div class="video-popup" id="vpop-2">
+          <div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-2')">✕</button></div>
+          <a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=PB2OegI6wvI" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/PB2OegI6wvI/mqdefault.jpg" alt="Elizabeth Loftus misinformation effect">
+            <div class="play-btn"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div>
+          </a>
+          <div class="video-meta">
+            <div class="video-meta-title">Elizabeth Loftus &amp; the Misinformation Effect</div>
+            <div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-who">Elizabeth Loftus</div>
+      <div class="exp-desc">Participants watched a car accident film. Those asked "How fast were the cars going when they smashed?" recalled higher speeds and falsely remembered broken glass versus those asked with "hit." Proved memory is reconstructive — and that eyewitness testimony is dangerously unreliable.</div>
+    </div>
+  </div>
+  <div class="section" id="sec-2-5">
+    <div class="section-label">2.8 — Intelligence &amp; Achievement</div>
+    <div class="def-list">
+      <div class="def" data-term="General intelligence (g)" data-meaning="Spearman's single underlying factor accounting for performance across all mental tasks." data-source="Unit 2 · Intelligence"><span class="term">General intelligence (g)</span><span class="meaning">Spearman's single underlying factor accounting for performance across all mental tasks.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Flynn Effect" data-meaning="IQ scores have risen across generations; attributed to better nutrition, healthcare, and education." data-source="Unit 2 · Intelligence"><span class="term">Flynn Effect</span><span class="meaning">IQ scores have risen across generations; attributed to better nutrition, healthcare, and education.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Stereotype threat" data-meaning="Awareness of a negative stereotype about one's group impairs test performance." data-source="Unit 2 · Intelligence"><span class="term">Stereotype threat</span><span class="meaning">Awareness of a negative stereotype about one's group impairs test performance.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Fixed vs. growth mindset" data-meaning="Fixed: intelligence is innate and unchangeable. Growth: intelligence develops through effort (Dweck)." data-source="Unit 2 · Intelligence"><span class="term">Fixed vs. growth mindset</span><span class="meaning">Fixed: intelligence is innate and unchangeable. Growth: intelligence develops through effort (Dweck).</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Reliability vs. validity" data-meaning="Reliability = consistent results. Validity = measures what it claims to measure." data-source="Unit 2 · Intelligence"><span class="term">Reliability vs. validity</span><span class="meaning">Reliability = consistent results. Validity = measures what it claims to measure.</span><button class="star-btn" onclick="toggleStar(this)" title="Star for review"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ UNIT 3 ══════════ -->
+<div class="unit-panel u3" id="u3">
+  <div class="unit-header-bar"><span class="unit-badge">Unit 3</span><h2 class="unit-heading">Development and Learning</h2><span class="unit-pct">15–25% · ~17–23 periods</span></div>
+  <div class="section"><div class="section-label">Topics at a glance</div><div class="topics-grid">
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-1')"><div class="topic-num">3.1</div><div class="topic-name">Themes &amp; Methods</div><div class="topic-periods">2 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-2')"><div class="topic-num">3.2</div><div class="topic-name">Physical Development</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-2')"><div class="topic-num">3.3</div><div class="topic-name">Gender &amp; Sexual Orientation</div><div class="topic-periods">1 period</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-3')"><div class="topic-num">3.4</div><div class="topic-name">Cognitive Development</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-4')"><div class="topic-num">3.5</div><div class="topic-name">Language Development</div><div class="topic-periods">2 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-5')"><div class="topic-num">3.6</div><div class="topic-name">Social-Emotional Development</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-6')"><div class="topic-num">3.7</div><div class="topic-name">Classical Conditioning</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-7')"><div class="topic-num">3.8</div><div class="topic-name">Operant Conditioning</div><div class="topic-periods">4 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-3-8')"><div class="topic-num">3.9</div><div class="topic-name">Social &amp; Cognitive Learning</div><div class="topic-periods">2 periods</div></div>
+  </div></div>
+  <div class="section" id="sec-3-1"><div class="section-label">3.1 — Developmental Themes &amp; Methods</div><div class="def-list">
+    <div class="def" data-term="Cross-sectional research" data-meaning="Compare different age groups at one point in time. Fast but cohort effects possible." data-source="Unit 3 · Dev. Methods"><span class="term">Cross-sectional research</span><span class="meaning">Compare different age groups at one point in time. Fast but cohort effects possible.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Longitudinal research" data-meaning="Follow same individuals over time. More accurate but slow and costly." data-source="Unit 3 · Dev. Methods"><span class="term">Longitudinal research</span><span class="meaning">Follow same individuals over time. More accurate but slow and costly.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-3-2"><div class="section-label">3.2 — Physical Development</div><div class="def-list">
+    <div class="def" data-term="Teratogens" data-meaning="Environmental agents (drugs, alcohol, illness) that harm prenatal development." data-source="Unit 3 · Physical Dev."><span class="term">Teratogens</span><span class="meaning">Environmental agents (drugs, alcohol, illness) that harm prenatal development.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Visual cliff" data-meaning="Apparatus with a glass floor appearing as a drop. Crawling infants avoid it — demonstrating early depth perception." data-source="Unit 3 · Physical Dev."><span class="term">Visual cliff</span><span class="meaning">Apparatus with a glass floor appearing as a drop. Crawling infants avoid it — demonstrating early depth perception.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Critical/sensitive periods" data-meaning="Windows when experience has greatest developmental impact (e.g., language acquisition window)." data-source="Unit 3 · Physical Dev."><span class="term">Critical/sensitive periods</span><span class="meaning">Windows when experience has greatest developmental impact (e.g., language acquisition window).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Imprinting" data-meaning="Non-human animals attach to the first moving object seen after birth (Lorenz and geese)." data-source="Unit 3 · Physical Dev."><span class="term">Imprinting</span><span class="meaning">Non-human animals attach to the first moving object seen after birth (Lorenz and geese).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-3-3"><div class="section-label">3.4 — Cognitive Development</div>
+    <div class="section-label" style="font-size:11px;color:var(--amber);letter-spacing:0;text-transform:none;margin:-6px 0 8px;padding:0 12px">Piaget's stages</div>
+    <div class="def-list">
+      <div class="def" data-term="Sensorimotor (0–2)" data-meaning="Learn via senses and action. Object permanence develops (objects exist when out of sight)." data-source="Unit 3 · Cognitive Dev."><span class="term">Sensorimotor (0–2)</span><span class="meaning">Learn via senses and action. Object permanence develops (objects exist when out of sight).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Preoperational (2–7)" data-meaning="Language/symbols; egocentrism; animism; lacks conservation and reversibility; theory of mind begins." data-source="Unit 3 · Cognitive Dev."><span class="term">Preoperational (2–7)</span><span class="meaning">Language/symbols; egocentrism; animism; lacks conservation and reversibility; theory of mind begins.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Concrete operational (7–11)" data-meaning="Logical thinking about concrete objects; can conserve; struggles with abstract/hypothetical." data-source="Unit 3 · Cognitive Dev."><span class="term">Concrete operational (7–11)</span><span class="meaning">Logical thinking about concrete objects; can conserve; struggles with abstract/hypothetical.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Formal operational (12+)" data-meaning="Abstract and hypothetical reasoning. Not all people reach this stage, per Piaget." data-source="Unit 3 · Cognitive Dev."><span class="term">Formal operational (12+)</span><span class="meaning">Abstract and hypothetical reasoning. Not all people reach this stage, per Piaget.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Vygotsky / ZPD" data-meaning="Children are social learners. Zone of proximal development = tasks doable with help. Scaffolding = support from more knowledgeable other." data-source="Unit 3 · Cognitive Dev."><span class="term">Vygotsky / ZPD</span><span class="meaning">Children are social learners. Zone of proximal development = tasks doable with help. Scaffolding = support from more knowledgeable other.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Crystallized vs. fluid intelligence" data-meaning="Crystallized = accumulated knowledge (stable in adulthood). Fluid = novel problem-solving (declines with age)." data-source="Unit 3 · Cognitive Dev."><span class="term">Crystallized vs. fluid intelligence</span><span class="meaning">Crystallized = accumulated knowledge (stable in adulthood). Fluid = novel problem-solving (declines with age).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-3-4"><div class="section-label">3.5 — Language Development</div><div class="def-list">
+    <div class="def" data-term="Language stages" data-meaning="Cooing → babbling → one-word (holophrastic) → telegraphic speech ('want milk') → full sentences." data-source="Unit 3 · Language"><span class="term">Language stages</span><span class="meaning">Cooing → babbling → one-word (holophrastic) → telegraphic speech ('want milk') → full sentences.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Overgeneralization" data-meaning="Applying grammar rules too broadly — e.g., 'I goed' — shows rule learning, not rote memorization." data-source="Unit 3 · Language"><span class="term">Overgeneralization</span><span class="meaning">Applying grammar rules too broadly — e.g., 'I goed' — shows rule learning, not rote memorization.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-3-5"><div class="section-label">3.6 — Social-Emotional Development</div><div class="def-list">
+    <div class="def" data-term="Ecological systems (Bronfenbrenner)" data-meaning="Microsystem → mesosystem → exosystem → macrosystem → chronosystem. Each layer influences development." data-source="Unit 3 · Social Dev."><span class="term">Ecological systems (Bronfenbrenner)</span><span class="meaning">Microsystem → mesosystem → exosystem → macrosystem → chronosystem. Each layer influences development.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Parenting styles" data-meaning="Authoritarian (strict, low warmth), authoritative (firm + warm = best outcomes), permissive (warm, low structure)." data-source="Unit 3 · Social Dev."><span class="term">Parenting styles</span><span class="meaning">Authoritarian (strict, low warmth), authoritative (firm + warm = best outcomes), permissive (warm, low structure).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Attachment types" data-meaning="Secure; insecure-avoidant; insecure-anxious; disorganized. Influenced by temperament and caregiver responsiveness." data-source="Unit 3 · Social Dev."><span class="term">Attachment types</span><span class="meaning">Secure; insecure-avoidant; insecure-anxious; disorganized. Influenced by temperament and caregiver responsiveness.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Adolescent egocentrism" data-meaning="Imaginary audience (feeling constantly watched) + personal fable (feeling unique/invincible)." data-source="Unit 3 · Social Dev."><span class="term">Adolescent egocentrism</span><span class="meaning">Imaginary audience (feeling constantly watched) + personal fable (feeling unique/invincible).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Identity development (Marcia)" data-meaning="Achievement (explored + committed), diffusion (neither), foreclosure (committed without exploring), moratorium (exploring, not yet committed)." data-source="Unit 3 · Social Dev."><span class="term">Identity development (Marcia)</span><span class="meaning">Achievement (explored + committed), diffusion (neither), foreclosure (committed without exploring), moratorium (exploring, not yet committed).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="ACEs" data-meaning="Adverse childhood experiences have lasting effects on attachment and relationships throughout the lifespan." data-source="Unit 3 · Social Dev."><span class="term">ACEs</span><span class="meaning">Adverse childhood experiences have lasting effects on attachment and relationships throughout the lifespan.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div>
+  <div class="exp-card" style="margin-top:1rem"><div class="exp-name-wrap"><div class="exp-name" onclick="toggleVideo(this)">Harlow's contact comfort experiments</div><div class="video-popup" id="vpop-3"><div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-3')">✕</button></div><a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=OrNBEhzjg8I" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/OrNBEhzjg8I/mqdefault.jpg" alt="Harlow monkey attachment"><div class="play-btn"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div></a><div class="video-meta"><div class="video-meta-title">Harlow's Monkey Attachment Experiments</div><div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div></div></div></div><div class="exp-who">Harry Harlow</div><div class="exp-desc">Infant rhesus monkeys chose a cloth "mother" over a wire "mother" that provided food — proving comfort matters more than feeding in forming attachment. Overturned the behaviorist view that feeding creates attachment.</div></div>
+  <div class="section-label" style="margin-top:1.5rem">Erikson's 8 psychosocial stages</div>
+  <table class="stage-table">
+    <tr><td>Trust vs. mistrust</td><td>Infancy</td></tr><tr><td>Autonomy vs. shame &amp; doubt</td><td>Toddlerhood</td></tr><tr><td>Initiative vs. guilt</td><td>Early childhood</td></tr><tr><td>Industry vs. inferiority</td><td>Middle childhood</td></tr><tr><td>Identity vs. role confusion</td><td>Adolescence</td></tr><tr><td>Intimacy vs. isolation</td><td>Young adulthood</td></tr><tr><td>Generativity vs. stagnation</td><td>Middle adulthood</td></tr><tr><td>Integrity vs. despair</td><td>Late adulthood</td></tr>
+  </table>
+  </div>
+  <div class="section" id="sec-3-6"><div class="section-label">3.7 — Classical Conditioning</div><div class="def-list">
+    <div class="def" data-term="UCS / UCR / CS / CR" data-meaning="UCS = naturally triggers response. UCR = natural reaction. CS = neutral stimulus that becomes conditioned. CR = learned response to CS." data-source="Unit 3 · Classical Conditioning"><span class="term">UCS / UCR / CS / CR</span><span class="meaning">UCS = naturally triggers response. UCR = natural reaction. CS = neutral stimulus that becomes conditioned. CR = learned response to CS.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Extinction" data-meaning="CS presented repeatedly without UCS → CR weakens and disappears." data-source="Unit 3 · Classical Conditioning"><span class="term">Extinction</span><span class="meaning">CS presented repeatedly without UCS → CR weakens and disappears.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Spontaneous recovery" data-meaning="An extinguished CR reappears after a rest period when the CS is presented again." data-source="Unit 3 · Classical Conditioning"><span class="term">Spontaneous recovery</span><span class="meaning">An extinguished CR reappears after a rest period when the CS is presented again.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Stimulus generalization" data-meaning="Responding to stimuli similar to the original CS." data-source="Unit 3 · Classical Conditioning"><span class="term">Stimulus generalization</span><span class="meaning">Responding to stimuli similar to the original CS.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Counterconditioning" data-meaning="Replace a conditioned fear response with relaxation. Basis of systematic desensitization therapy." data-source="Unit 3 · Classical Conditioning"><span class="term">Counterconditioning</span><span class="meaning">Replace a conditioned fear response with relaxation. Basis of systematic desensitization therapy.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Taste aversion / biological preparedness" data-meaning="One-trial learning of food-illness association. Species are biologically primed to learn certain pairings faster." data-source="Unit 3 · Classical Conditioning"><span class="term">Taste aversion / biological preparedness</span><span class="meaning">One-trial learning of food-illness association. Species are biologically primed to learn certain pairings faster.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div>
+  <div class="exp-card" style="margin-top:.75rem"><div class="exp-name-wrap"><div class="exp-name" onclick="toggleVideo(this)">Little Albert experiment</div><div class="video-popup" id="vpop-4"><div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-4')">✕</button></div><a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=9hBfnXACsOI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/9hBfnXACsOI/mqdefault.jpg" alt="Little Albert experiment"><div class="play-btn"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div></a><div class="video-meta"><div class="video-meta-title">The Little Albert Experiment — Watson &amp; Rayner</div><div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div></div></div></div><div class="exp-who">John B. Watson &amp; Rosalie Rayner (1920)</div><div class="exp-desc">Conditioned "Albert" (9 months) to fear a white rat by pairing it with a loud noise. Fear generalized to other white furry objects. Demonstrated classical conditioning of emotions. Considered deeply unethical — no extinction was conducted.</div></div>
+  </div>
+  <div class="section" id="sec-3-7"><div class="section-label">3.8 — Operant Conditioning</div><div class="def-list">
+    <div class="def" data-term="Law of Effect (Thorndike)" data-meaning="Behaviors followed by satisfying consequences are more likely to be repeated; punishing consequences decrease behavior." data-source="Unit 3 · Operant Conditioning"><span class="term">Law of Effect (Thorndike)</span><span class="meaning">Behaviors followed by satisfying consequences are more likely to be repeated; punishing consequences decrease behavior.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Positive / negative reinforcement" data-meaning="Positive: add pleasant stimulus → increase behavior. Negative: remove unpleasant stimulus → increase behavior. Both INCREASE behavior." data-source="Unit 3 · Operant Conditioning"><span class="term">Positive / negative reinforcement</span><span class="meaning">Positive: add pleasant stimulus → increase behavior. Negative: remove unpleasant stimulus → increase behavior. Both INCREASE behavior.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Positive / negative punishment" data-meaning="Positive: add unpleasant stimulus → decrease behavior. Negative: remove pleasant stimulus → decrease behavior. Both DECREASE behavior." data-source="Unit 3 · Operant Conditioning"><span class="term">Positive / negative punishment</span><span class="meaning">Positive: add unpleasant stimulus → decrease behavior. Negative: remove pleasant stimulus → decrease behavior. Both DECREASE behavior.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Shaping" data-meaning="Reinforcing successive approximations toward a target behavior until the full behavior is achieved." data-source="Unit 3 · Operant Conditioning"><span class="term">Shaping</span><span class="meaning">Reinforcing successive approximations toward a target behavior until the full behavior is achieved.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Learned helplessness" data-meaning="After repeated uncontrollable aversive events, organism stops trying even when control becomes available (Seligman)." data-source="Unit 3 · Operant Conditioning"><span class="term">Learned helplessness</span><span class="meaning">After repeated uncontrollable aversive events, organism stops trying even when control becomes available (Seligman).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Variable-ratio schedule" data-meaning="Reinforce after unpredictable number of responses. Highest, most persistent rate. Most resistant to extinction (slot machines)." data-source="Unit 3 · Operant Conditioning"><span class="term">Variable-ratio schedule</span><span class="meaning">Reinforce after unpredictable number of responses. Highest, most persistent rate. Most resistant to extinction (slot machines).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Fixed-interval schedule" data-meaning="Reinforce after a set time period. Produces scalloped pattern — responses increase as reward time approaches." data-source="Unit 3 · Operant Conditioning"><span class="term">Fixed-interval schedule</span><span class="meaning">Reinforce after a set time period. Produces scalloped pattern — responses increase as reward time approaches.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-3-8"><div class="section-label">3.9 — Social &amp; Cognitive Learning</div><div class="def-list">
+    <div class="def" data-term="Social learning theory (Bandura)" data-meaning="Learning through observation; vicarious conditioning — you don't need personal consequences to learn." data-source="Unit 3 · Social Learning"><span class="term">Social learning theory (Bandura)</span><span class="meaning">Learning through observation; vicarious conditioning — you don't need personal consequences to learn.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Insight learning (Köhler)" data-meaning="Sudden 'aha' solution without prior trial-and-error. Chimps stacked boxes to reach bananas." data-source="Unit 3 · Social Learning"><span class="term">Insight learning (Köhler)</span><span class="meaning">Sudden 'aha' solution without prior trial-and-error. Chimps stacked boxes to reach bananas.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Latent learning (Tolman)" data-meaning="Learning without reinforcement; demonstrated later when motivation exists. Shown via cognitive maps." data-source="Unit 3 · Social Learning"><span class="term">Latent learning (Tolman)</span><span class="meaning">Learning without reinforcement; demonstrated later when motivation exists. Shown via cognitive maps.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div>
+  <div class="exp-card" style="margin-top:.75rem"><div class="exp-name-wrap"><div class="exp-name" onclick="toggleVideo(this)">Bobo doll experiment</div><div class="video-popup" id="vpop-5"><div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-5')">✕</button></div><a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=128Ts5r9NRE" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/128Ts5r9NRE/mqdefault.jpg" alt="Bobo doll experiment"><div class="play-btn"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div></a><div class="video-meta"><div class="video-meta-title">Bandura's Bobo Doll Experiment (1961)</div><div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div></div></div></div><div class="exp-who">Albert Bandura (1961)</div><div class="exp-desc">Children who watched an adult aggress against a Bobo doll later imitated those behaviors without direct reinforcement. Established observational learning theory and challenged strict behaviorism.</div></div>
+  </div>
+</div>
+
+<!-- ══════════ UNIT 4 ══════════ -->
+<div class="unit-panel u4" id="u4">
+  <div class="unit-header-bar"><span class="unit-badge">Unit 4</span><h2 class="unit-heading">Social Psychology and Personality</h2><span class="unit-pct">15–25% · ~17–23 periods</span></div>
+  <div class="section"><div class="section-label">Topics at a glance</div><div class="topics-grid">
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-1')"><div class="topic-num">4.1</div><div class="topic-name">Attribution Theory</div><div class="topic-periods">4 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-2')"><div class="topic-num">4.2</div><div class="topic-name">Attitude Formation &amp; Change</div><div class="topic-periods">4 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-3')"><div class="topic-num">4.3</div><div class="topic-name">Psychology of Social Situations</div><div class="topic-periods">4 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-4')"><div class="topic-num">4.4</div><div class="topic-name">Psychodynamic &amp; Humanistic</div><div class="topic-periods">2 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-4')"><div class="topic-num">4.5</div><div class="topic-name">Social-Cognitive &amp; Trait</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-5')"><div class="topic-num">4.6</div><div class="topic-name">Motivation</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-4-5')"><div class="topic-num">4.7</div><div class="topic-name">Emotion</div><div class="topic-periods">3 periods</div></div>
+  </div></div>
+  <div class="section" id="sec-4-1"><div class="section-label">4.1 — Attribution Theory</div><div class="def-list">
+    <div class="def" data-term="Fundamental attribution error (FAE)" data-meaning="Overestimating dispositional factors and underestimating situational factors when explaining others' behavior." data-source="Unit 4 · Attribution"><span class="term">Fundamental attribution error (FAE)</span><span class="meaning">Overestimating dispositional factors and underestimating situational factors when explaining others' behavior.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Actor/observer bias" data-meaning="We explain our own behavior situationally but explain others' behavior dispositionally." data-source="Unit 4 · Attribution"><span class="term">Actor/observer bias</span><span class="meaning">We explain our own behavior situationally but explain others' behavior dispositionally.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Self-serving bias" data-meaning="Attribute successes to self (disposition) but failures to external circumstances." data-source="Unit 4 · Attribution"><span class="term">Self-serving bias</span><span class="meaning">Attribute successes to self (disposition) but failures to external circumstances.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Locus of control" data-meaning="Internal (I control outcomes) vs. external (fate/luck controls outcomes) — Rotter." data-source="Unit 4 · Attribution"><span class="term">Locus of control</span><span class="meaning">Internal (I control outcomes) vs. external (fate/luck controls outcomes) — Rotter.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Mere exposure effect" data-meaning="Repeated exposure to a stimulus increases liking of it." data-source="Unit 4 · Attribution"><span class="term">Mere exposure effect</span><span class="meaning">Repeated exposure to a stimulus increases liking of it.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Self-fulfilling prophecy" data-meaning="Expectations cause behaviors that confirm those very expectations." data-source="Unit 4 · Attribution"><span class="term">Self-fulfilling prophecy</span><span class="meaning">Expectations cause behaviors that confirm those very expectations.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-4-2"><div class="section-label">4.2 — Attitude Formation &amp; Change</div><div class="def-list">
+    <div class="def" data-term="In-group bias / out-group homogeneity" data-meaning="Favor one's own group; perceive out-group as all the same while seeing in-group as diverse." data-source="Unit 4 · Attitudes"><span class="term">In-group bias / out-group homogeneity</span><span class="meaning">Favor one's own group; perceive out-group as all the same while seeing in-group as diverse.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Just-world phenomenon" data-meaning="Belief that people get what they deserve; tends to blame victims for their misfortune." data-source="Unit 4 · Attitudes"><span class="term">Just-world phenomenon</span><span class="meaning">Belief that people get what they deserve; tends to blame victims for their misfortune.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Belief perseverance" data-meaning="Clinging to a belief even when evidence contradicts it; maintained through confirmation bias." data-source="Unit 4 · Attitudes"><span class="term">Belief perseverance</span><span class="meaning">Clinging to a belief even when evidence contradicts it; maintained through confirmation bias.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Cognitive dissonance (Festinger)" data-meaning="Mental discomfort from conflict between actions and attitudes; motivates change in one of them." data-source="Unit 4 · Attitudes"><span class="term">Cognitive dissonance (Festinger)</span><span class="meaning">Mental discomfort from conflict between actions and attitudes; motivates change in one of them.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-4-3"><div class="section-label">4.3 — Psychology of Social Situations</div><div class="def-list">
+    <div class="def" data-term="Conformity (Asch)" data-meaning="Adjusting behavior to match group norms even against one's own perception. Normative vs. informational influence." data-source="Unit 4 · Social Situations"><span class="term">Conformity (Asch)</span><span class="meaning">Adjusting behavior to match group norms even against one's own perception. Normative vs. informational influence.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Obedience (Milgram)" data-meaning="Compliance with authority figure commands. 65% delivered maximum shocks. Situational power dominates." data-source="Unit 4 · Social Situations"><span class="term">Obedience (Milgram)</span><span class="meaning">Compliance with authority figure commands. 65% delivered maximum shocks. Situational power dominates.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Elaboration likelihood model" data-meaning="Central route (thoughtful, factual analysis) vs. peripheral route (superficial cues like attractiveness)." data-source="Unit 4 · Social Situations"><span class="term">Elaboration likelihood model</span><span class="meaning">Central route (thoughtful, factual analysis) vs. peripheral route (superficial cues like attractiveness).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Foot-in-the-door / door-in-the-face" data-meaning="FITD: small request first → larger request later. DITF: huge request first → smaller real request after." data-source="Unit 4 · Social Situations"><span class="term">Foot-in-the-door / door-in-the-face</span><span class="meaning">FITD: small request first → larger request later. DITF: huge request first → smaller real request after.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Group polarization" data-meaning="Group discussion intensifies the group's initial leaning — moderate views become more extreme." data-source="Unit 4 · Social Situations"><span class="term">Group polarization</span><span class="meaning">Group discussion intensifies the group's initial leaning — moderate views become more extreme.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Groupthink" data-meaning="Desire for harmony suppresses dissent; leads to poor collective decision-making." data-source="Unit 4 · Social Situations"><span class="term">Groupthink</span><span class="meaning">Desire for harmony suppresses dissent; leads to poor collective decision-making.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Bystander effect" data-meaning="As group size increases, probability of any individual helping decreases (diffusion of responsibility)." data-source="Unit 4 · Social Situations"><span class="term">Bystander effect</span><span class="meaning">As group size increases, probability of any individual helping decreases (diffusion of responsibility).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Deindividuation" data-meaning="Loss of self-awareness in a group; leads to impulsive or antisocial behavior." data-source="Unit 4 · Social Situations"><span class="term">Deindividuation</span><span class="meaning">Loss of self-awareness in a group; leads to impulsive or antisocial behavior.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Superordinate goals" data-meaning="Shared goals requiring intergroup cooperation; reduce conflict and stereotyping (Robbers Cave study)." data-source="Unit 4 · Social Situations"><span class="term">Superordinate goals</span><span class="meaning">Shared goals requiring intergroup cooperation; reduce conflict and stereotyping (Robbers Cave study).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div>
+  <div class="exp-card" style="margin-top:.75rem"><div class="exp-name-wrap"><div class="exp-name" onclick="toggleVideo(this)">Milgram obedience study</div><div class="video-popup" id="vpop-6"><div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-6')">✕</button></div><a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=mSwpqVqCHLg" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/mSwpqVqCHLg/mqdefault.jpg" alt="Milgram obedience experiment"><div class="play-btn"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div></a><div class="video-meta"><div class="video-meta-title">Milgram Obedience Study — Original Footage</div><div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div></div></div></div><div class="exp-who">Stanley Milgram (1963)</div><div class="exp-desc">65% of participants continued to the maximum 450V shock level when ordered by an authority figure. Demonstrated the extraordinary power of authority over individual moral judgment. Major ethical concerns: deception, psychological distress, unclear right to withdraw.</div></div>
+  <div class="exp-card"><div class="exp-name-wrap"><div class="exp-name" onclick="toggleVideo(this)">Stanford Prison Experiment</div><div class="video-popup" id="vpop-7"><div class="video-popup-header"><button class="video-popup-close" onclick="closeVideo('vpop-7')">✕</button></div><a class="video-thumb-wrap" href="https://www.youtube.com/watch?v=sZwfNs1pqG0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/sZwfNs1pqG0/mqdefault.jpg" alt="Stanford Prison Experiment"><div class="play-btn"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.15)"/><polygon points="32,24 60,40 32,56" fill="white"/></svg></div></a><div class="video-meta"><div class="video-meta-title">The Stanford Prison Experiment — Zimbardo</div><div class="video-meta-yt"><svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><polygon points="9.7,15.5 15.8,12 9.7,8.5" fill="white"/></svg>YouTube</div></div></div></div><div class="exp-who">Philip Zimbardo (1971)</div><div class="exp-desc">Randomly assigned guards became abusive; prisoners became passive. Terminated after 6 days. Demonstrated deindividuation and role-based behavior. Widely criticized for ethical violations and later questioned for methodological issues.</div></div>
+  </div>
+  <div class="section" id="sec-4-4"><div class="section-label">4.4–4.5 — Personality Theories</div><div class="def-list">
+    <div class="def" data-term="Psychodynamic (Freud)" data-meaning="Id (pleasure), ego (reality), superego (morality). Defense mechanisms: denial, displacement, projection, rationalization, repression, sublimation." data-source="Unit 4 · Personality"><span class="term">Psychodynamic (Freud)</span><span class="meaning">Id (pleasure), ego (reality), superego (morality). Defense mechanisms: denial, displacement, projection, rationalization, repression, sublimation.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Humanistic (Rogers)" data-meaning="Self-actualizing tendency; unconditional positive regard fosters healthy personality development." data-source="Unit 4 · Personality"><span class="term">Humanistic (Rogers)</span><span class="meaning">Self-actualizing tendency; unconditional positive regard fosters healthy personality development.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Reciprocal determinism (Bandura)" data-meaning="Behavior, cognition, and environment mutually influence each other in a continuous loop." data-source="Unit 4 · Personality"><span class="term">Reciprocal determinism (Bandura)</span><span class="meaning">Behavior, cognition, and environment mutually influence each other in a continuous loop.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Big Five (OCEAN)" data-meaning="Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism. Measured by factor-analyzed personality inventories." data-source="Unit 4 · Personality"><span class="term">Big Five (OCEAN)</span><span class="meaning">Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism. Measured by factor-analyzed personality inventories.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-4-5"><div class="section-label">4.6–4.7 — Motivation &amp; Emotion</div><div class="def-list">
+    <div class="def" data-term="Yerkes-Dodson Law" data-meaning="Performance peaks at moderate arousal (inverted U curve). Too little or too much arousal impairs performance." data-source="Unit 4 · Motivation"><span class="term">Yerkes-Dodson Law</span><span class="meaning">Performance peaks at moderate arousal (inverted U curve). Too little or too much arousal impairs performance.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Intrinsic vs. extrinsic motivation" data-meaning="Intrinsic = internal interest/enjoyment. Extrinsic = external rewards. Overjustification effect: excessive reward undermines intrinsic motivation." data-source="Unit 4 · Motivation"><span class="term">Intrinsic vs. extrinsic motivation</span><span class="meaning">Intrinsic = internal interest/enjoyment. Extrinsic = external rewards. Overjustification effect: excessive reward undermines intrinsic motivation.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Theories of emotion" data-meaning="James-Lange: physiology then emotion. Cannon-Bard: simultaneous. Two-factor (Schachter): arousal + cognitive label. Facial-feedback: expressions influence felt emotion." data-source="Unit 4 · Emotion"><span class="term">Theories of emotion</span><span class="meaning">James-Lange: physiology then emotion. Cannon-Bard: simultaneous. Two-factor (Schachter): arousal + cognitive label. Facial-feedback: expressions influence felt emotion.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Broaden-and-build theory" data-meaning="Positive emotions broaden awareness and build resources. Negative emotions narrow thinking and action." data-source="Unit 4 · Emotion"><span class="term">Broaden-and-build theory</span><span class="meaning">Positive emotions broaden awareness and build resources. Negative emotions narrow thinking and action.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+</div>
+
+<!-- ══════════ UNIT 5 ══════════ -->
+<div class="unit-panel u5" id="u5">
+  <div class="unit-header-bar"><span class="unit-badge">Unit 5</span><h2 class="unit-heading">Mental and Physical Health</h2><span class="unit-pct">15–25% · ~17–23 periods</span></div>
+  <div class="section"><div class="section-label">Topics at a glance</div><div class="topics-grid">
+    <div class="topic-card" onclick="highlightTopic(this,'sec-5-1')"><div class="topic-num">5.1</div><div class="topic-name">Health Psychology</div><div class="topic-periods">3 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-5-1')"><div class="topic-num">5.2</div><div class="topic-name">Positive Psychology</div><div class="topic-periods">2 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-5-2')"><div class="topic-num">5.3</div><div class="topic-name">Explaining &amp; Classifying</div><div class="topic-periods">5 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-5-3')"><div class="topic-num">5.4</div><div class="topic-name">Categories of Disorders</div><div class="topic-periods">5 periods</div></div>
+    <div class="topic-card" onclick="highlightTopic(this,'sec-5-4')"><div class="topic-num">5.5</div><div class="topic-name">Treatment of Disorders</div><div class="topic-periods">5 periods</div></div>
+  </div></div>
+  <div class="section" id="sec-5-1"><div class="section-label">5.1 — Health Psychology &amp; Stress</div><div class="def-list">
+    <div class="def" data-term="General Adaptation Syndrome (Selye)" data-meaning="Alarm (fight-flight-freeze) → Resistance (confronting stressor) → Exhaustion (most vulnerable to illness here)." data-source="Unit 5 · Health Psych"><span class="term">General Adaptation Syndrome (Selye)</span><span class="meaning">Alarm (fight-flight-freeze) → Resistance (confronting stressor) → Exhaustion (most vulnerable to illness here).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Tend-and-befriend theory" data-meaning="Some respond to stress by tending to needs and seeking social connection. More common in women." data-source="Unit 5 · Health Psych"><span class="term">Tend-and-befriend theory</span><span class="meaning">Some respond to stress by tending to needs and seeking social connection. More common in women.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Problem-focused vs. emotion-focused coping" data-meaning="Problem-focused: tackle the stressor directly. Emotion-focused: manage the emotional reaction (meditation, breathing, medication)." data-source="Unit 5 · Health Psych"><span class="term">Problem-focused vs. emotion-focused coping</span><span class="meaning">Problem-focused: tackle the stressor directly. Emotion-focused: manage the emotional reaction (meditation, breathing, medication).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-5-2"><div class="section-label">5.3 — Explaining &amp; Classifying Disorders</div><div class="def-list">
+    <div class="def" data-term="Criteria for disorder" data-meaning="Dysfunction (impairs daily life) + distress (personal suffering) + deviation from social norms." data-source="Unit 5 · Classifying Disorders"><span class="term">Criteria for disorder</span><span class="meaning">Dysfunction (impairs daily life) + distress (personal suffering) + deviation from social norms.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Biopsychosocial model" data-meaning="Disorders arise from a combination of biological, psychological, and sociocultural factors — not one cause alone." data-source="Unit 5 · Classifying Disorders"><span class="term">Biopsychosocial model</span><span class="meaning">Disorders arise from a combination of biological, psychological, and sociocultural factors — not one cause alone.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Diathesis-stress model" data-meaning="Genetic vulnerability (diathesis) + stressful life events = disorder. Neither alone is sufficient." data-source="Unit 5 · Classifying Disorders"><span class="term">Diathesis-stress model</span><span class="meaning">Genetic vulnerability (diathesis) + stressful life events = disorder. Neither alone is sufficient.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="DSM vs. ICD" data-meaning="DSM = APA's Diagnostic and Statistical Manual (US standard). ICD = WHO's International Classification (global standard)." data-source="Unit 5 · Classifying Disorders"><span class="term">DSM vs. ICD</span><span class="meaning">DSM = APA's Diagnostic and Statistical Manual (US standard). ICD = WHO's International Classification (global standard).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+  <div class="section" id="sec-5-3"><div class="section-label">5.4 — Disorders (testable categories)</div>
+    <div class="disorder-grid">
+      <div class="disorder-card"><div class="disorder-name">Neurodevelopmental</div><div class="disorder-desc">ADHD and Autism Spectrum Disorder. Onset during development; behaviors inappropriate for age. Environmental, physiological, or genetic causes.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Schizophrenic spectrum</div><div class="disorder-desc">Positive symptoms: delusions (false beliefs), hallucinations, disorganized speech (word salad), catatonic excitement. Negative: flat affect, catatonic stupor. Dopamine hypothesis; genetic + prenatal viral causes.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Depressive disorders</div><div class="disorder-desc">Major depressive disorder (MDD); persistent depressive disorder. Persistent sad/empty mood + cognitive/physical changes. Biological, genetic, social, and cognitive causes.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Bipolar disorders</div><div class="disorder-desc">Bipolar I: full manic + depressive episodes. Bipolar II: hypomania + depression. Cycling between states. Treated with lithium.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Anxiety disorders</div><div class="disorder-desc">Specific phobia; agoraphobia; panic disorder (ataque de nervios = culture-bound); social anxiety disorder (taijin kyofusho = Japanese culture-bound); GAD.</div></div>
+      <div class="disorder-card"><div class="disorder-name">OCD &amp; related</div><div class="disorder-desc">OCD: obsessions (intrusive thoughts) + compulsions (repetitive behaviors). Hoarding disorder. Learned associations and biological causes.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Dissociative disorders</div><div class="disorder-desc">Dissociative amnesia (with/without fugue); dissociative identity disorder (DID). Dissociation from memory/identity. Trauma-based causes.</div></div>
+      <div class="disorder-card"><div class="disorder-name">PTSD</div><div class="disorder-desc">Hypervigilance, flashbacks, insomnia, emotional detachment, hostility following a traumatic event.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Eating disorders</div><div class="disorder-desc">Anorexia nervosa (restriction); bulimia nervosa (binge-purge). Biological, genetic, social, cultural, and cognitive causes.</div></div>
+      <div class="disorder-card"><div class="disorder-name">Personality disorders</div><div class="disorder-desc">Cluster A (odd): paranoid, schizoid, schizotypal. Cluster B (dramatic): antisocial, histrionic, narcissistic, borderline. Cluster C (anxious): avoidant, dependent, OC personality disorder.</div></div>
+    </div>
+    <div class="section-label" style="margin-top:1.5rem">Key disorder terms</div>
+    <div class="def-list">
+      <div class="def" data-term="Dopamine hypothesis (schizophrenia)" data-meaning="Schizophrenia is linked to excess dopamine activity; antipsychotics work by blocking dopamine receptors." data-source="Unit 5 · Disorders"><span class="term">Dopamine hypothesis (schizophrenia)</span><span class="meaning">Schizophrenia is linked to excess dopamine activity; antipsychotics work by blocking dopamine receptors.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+      <div class="def" data-term="Positive vs. negative symptoms" data-meaning="Positive: symptoms added (delusions, hallucinations). Negative: symptoms removed (flat affect, lack of motivation)." data-source="Unit 5 · Disorders"><span class="term">Positive vs. negative symptoms</span><span class="meaning">Positive: symptoms added (delusions, hallucinations). Negative: symptoms removed (flat affect, lack of motivation).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="section" id="sec-5-4"><div class="section-label">5.5 — Treatment of Disorders</div><div class="def-list">
+    <div class="def" data-term="Psychodynamic therapy" data-meaning="Free association and dream interpretation to uncover unconscious conflicts." data-source="Unit 5 · Treatment"><span class="term">Psychodynamic therapy</span><span class="meaning">Free association and dream interpretation to uncover unconscious conflicts.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Cognitive therapy" data-meaning="Cognitive restructuring; targets cognitive triad (negative thoughts about self, world, future) — Beck." data-source="Unit 5 · Treatment"><span class="term">Cognitive therapy</span><span class="meaning">Cognitive restructuring; targets cognitive triad (negative thoughts about self, world, future) — Beck.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Systematic desensitization" data-meaning="Graduated exposure to feared stimulus paired with relaxation (counterconditioning). Type of behavior therapy." data-source="Unit 5 · Treatment"><span class="term">Systematic desensitization</span><span class="meaning">Graduated exposure to feared stimulus paired with relaxation (counterconditioning). Type of behavior therapy.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="CBT (Cognitive-Behavioral Therapy)" data-meaning="Combines cognitive + behavioral approaches. Includes DBT (dialectical behavior therapy) and REBT." data-source="Unit 5 · Treatment"><span class="term">CBT (Cognitive-Behavioral Therapy)</span><span class="meaning">Combines cognitive + behavioral approaches. Includes DBT (dialectical behavior therapy) and REBT.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Person-centered therapy" data-meaning="Humanistic; active listening and unconditional positive regard (Rogers)." data-source="Unit 5 · Treatment"><span class="term">Person-centered therapy</span><span class="meaning">Humanistic; active listening and unconditional positive regard (Rogers).</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="ECT / TMS" data-meaning="ECT: electroconvulsive therapy for severe treatment-resistant depression. TMS: transcranial magnetic stimulation, non-invasive." data-source="Unit 5 · Treatment"><span class="term">ECT / TMS</span><span class="meaning">ECT: electroconvulsive therapy for severe treatment-resistant depression. TMS: transcranial magnetic stimulation, non-invasive.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Antipsychotics &amp; tardive dyskinesia" data-meaning="Target dopamine for schizophrenia. Tardive dyskinesia (involuntary movement disorder) is a side effect of long-term use." data-source="Unit 5 · Treatment"><span class="term">Antipsychotics &amp; tardive dyskinesia</span><span class="meaning">Target dopamine for schizophrenia. Tardive dyskinesia (involuntary movement disorder) is a side effect of long-term use.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Hypnosis" data-meaning="Effective for pain and anxiety. NOT effective for accurate memory retrieval or age regression." data-source="Unit 5 · Treatment"><span class="term">Hypnosis</span><span class="meaning">Effective for pain and anxiety. NOT effective for accurate memory retrieval or age regression.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+    <div class="def" data-term="Deinstitutionalization" data-meaning="Shift from hospitals/asylums to community-based outpatient treatment; driven by psychotropic medications." data-source="Unit 5 · Treatment"><span class="term">Deinstitutionalization</span><span class="meaning">Shift from hospitals/asylums to community-based outpatient treatment; driven by psychotropic medications.</span><button class="star-btn" onclick="toggleStar(this)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button></div>
+  </div></div>
+</div>
+
+<!-- ══════════ REVIEW PANEL ══════════ -->
+<div id="review-panel">
+  <div id="review-empty" class="review-empty">
+    <span class="big-star">⭐</span>
+    <h2>No starred terms yet</h2>
+    <p>Hover over any term and click the star to add it to your review list.</p>
+  </div>
+  <div id="review-content" style="display:none">
+    <div class="review-header">
+      <div class="review-title">Review list <span id="review-count"></span></div>
+      <button class="clear-btn" onclick="clearAll()">Clear all</button>
+    </div>
+    <div id="review-groups"></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">AP Psychology · Course and Exam Description · Effective Fall 2025 · College Board</footer>
+
+<script>
+const STORAGE_KEY = 'ap_psych_starred';
+
+function getStarred() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveStarred(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function updateCount() {
+  document.getElementById('star-count').textContent = Object.keys(getStarred()).length;
+}
+function toggleStar(btn) {
+  const def = btn.closest('.def');
+  const term = def.dataset.term;
+  const starred = getStarred();
+  if (starred[term]) { delete starred[term]; btn.classList.remove('starred'); }
+  else { starred[term] = { meaning: def.dataset.meaning, source: def.dataset.source }; btn.classList.add('starred'); }
+  saveStarred(starred);
+  updateCount();
+}
+function clearAll() {
+  if (!confirm('Remove all starred terms?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('.star-btn.starred').forEach(b => b.classList.remove('starred'));
+  updateCount();
+  renderReview();
+}
+function renderReview() {
+  const starred = getStarred();
+  const keys = Object.keys(starred);
+  const empty = document.getElementById('review-empty');
+  const content = document.getElementById('review-content');
+  const groups = document.getElementById('review-groups');
+  if (keys.length === 0) { empty.style.display='block'; content.style.display='none'; return; }
+  empty.style.display='none'; content.style.display='block';
+  document.getElementById('review-count').textContent = '(' + keys.length + ')';
+  const bySource = {};
+  keys.forEach(term => {
+    const src = starred[term].source || 'Other';
+    if (!bySource[src]) bySource[src] = [];
+    bySource[src].push({ term, meaning: starred[term].meaning });
+  });
+  groups.innerHTML = '';
+  Object.keys(bySource).sort().forEach(src => {
+    const grp = document.createElement('div');
+    grp.className = 'review-group';
+    grp.innerHTML = '<div class="review-group-label">' + src + '</div>';
+    bySource[src].forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = `<div class="review-card-content"><div class="review-card-term">${item.term}</div><div class="review-card-meaning">${item.meaning}</div></div><button class="unstar-btn" onclick="unstarFromReview(this,'${item.term.replace(/'/g,"\\'")}')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4 4.1.4-3 2.8.8 4.1L8 10.1l-3.8 2.2.8-4.1-3-2.8 4.1-.4z"/></svg></button>`;
+      grp.appendChild(card);
+    });
+    groups.appendChild(grp);
+  });
+}
+function unstarFromReview(btn, term) {
+  const starred = getStarred();
+  delete starred[term];
+  saveStarred(starred);
+  document.querySelectorAll('.def').forEach(def => {
+    if (def.dataset.term === term) def.querySelector('.star-btn').classList.remove('starred');
+  });
+  updateCount();
+  renderReview();
+}
+
+/* ── VIDEO POPUPS (click-based) ── */
+function toggleVideo(nameEl) {
+  const popup = nameEl.parentElement.querySelector('.video-popup');
+  const isOpen = popup.classList.contains('open');
+  closeAllVideos();
+  if (!isOpen) popup.classList.add('open');
+}
+function closeVideo(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function closeAllVideos() {
+  document.querySelectorAll('.video-popup.open').forEach(p => p.classList.remove('open'));
+}
+// Close popup on outside click
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.exp-name-wrap')) closeAllVideos();
+});
+
+/* ── NAVIGATION ── */
+function show(id, btn) {
+  closeAllVideos();
+  document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('review-panel').style.display = 'none';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showReview() {
+  closeAllVideos();
+  document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('review-panel').style.display = 'block';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-unit="review"]').classList.add('active');
+  renderReview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── TOPIC CARD HIGHLIGHT ── */
+function highlightTopic(card, sectionId) {
+  // Clear prior highlights in this panel
+  const panel = card.closest('.unit-panel');
+  panel.querySelectorAll('.topic-card.highlighted').forEach(c => c.classList.remove('highlighted'));
+  panel.querySelectorAll('.section.section-highlighted').forEach(s => s.classList.remove('section-highlighted'));
+
+  // Highlight card
+  card.classList.add('highlighted');
+
+  // Highlight & scroll to section
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  section.classList.add('section-highlighted');
+
+  // Offset for two sticky bars (header 54px + unit-nav ~42px) + breathing room
+  const offset = 54 + 42 + 16;
+  const top = section.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+
+  // Remove highlights after animation
+  setTimeout(() => {
+    card.classList.remove('highlighted');
+    section.classList.remove('section-highlighted');
+  }, 1800);
+}
+
+/* ── INIT ── */
+function init() {
+  const starred = getStarred();
+  document.querySelectorAll('.def').forEach(def => {
+    if (starred[def.dataset.term]) def.querySelector('.star-btn').classList.add('starred');
+  });
+  updateCount();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
